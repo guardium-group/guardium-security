@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd \"C:\\\\Users\\\\parth\\\\Documents\\\\Guardium Group Of Companies\\\\builds\\\\guardium_security\"; Get-ChildItem -Force | ForEach-Object { if \\($_.PSIsContainer\\) { Write-Host \"DIR: $\\($_.Name\\)\" } else { Write-Host \"FILE: $\\($_.Name\\)\" } })"
+    ]
+  }
+}
