@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─── Guardium Security design tokens ────────────────────────────────────────
+   Editorial, photo-led system (see design.md and components/home/ui.tsx).
+   Palette follows the Guardium hiring-ad brand: red #d1000b, near-black
+   #0a0c10, warm paper #f4f2ee, deep maroon for the closing band.            */
 
-@theme inline {
+@theme {
+  --color-primary: #d1000b;
+  --color-primary-hover: #a8000a;
+  --color-primary-foreground: #ffffff;
+  --color-red-on-dark: #ff4d55;
+  --color-eyebrow-on-dark: #ff6b70;
+
+  --color-night: #0a0c10;
+  --color-maroon: #3a0006;
+  --color-paper: #f4f2ee;
+
+  --color-success: #16a34a;
+
+  /* Typography: Archivo (display) · Mulish (body) · IBM Plex Mono (counters) */
+  --font-sans: var(--font-mulish), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-archivo), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Consolas, monospace;
+
+  /* shadcn bridge so components/ui/* pick up the brand */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #ffffff;
+  --foreground: #0a0c10;
+  --card: #ffffff;
+  --card-foreground: #0a0c10;
+  --popover: #ffffff;
+  --popover-foreground: #0a0c10;
+  --primary: #d1000b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f2ee;
+  --secondary-foreground: #0a0c10;
+  --muted: #f4f2ee;
+  --muted-foreground: #4b5563;
+  --accent: #f4f2ee;
+  --accent-foreground: #0a0c10;
+  --destructive: #d1000b;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #d1000b;
+  --radius: 0.5rem;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: #0a0c10;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle film grain over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+/* ─── Motion ─────────────────────────────────────────────────────────────── */
+
+/* Hero photo: slow Ken Burns drift */
+@keyframes home-kenburns {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-2%, -1.5%, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-kenburns { animation: home-kenburns 26s ease-in-out infinite alternate; }
+}
+
+/* Headline lines rise in once on load; also used for the review crossfade */
+@keyframes home-rise {
+  from { opacity: 0; transform: translateY(0.35em); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-rise { animation: home-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .home-fade { animation: home-rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+
+/* Group-of-companies logo strip */
+@keyframes logo-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-logo-scroll { animation: logo-scroll 32s linear infinite; }
+  .animate-logo-scroll:hover { animation-play-state: paused; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guardium Hiring Ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  /* Brand tokens — red mirrors app/globals.css */
+  :root {
+    --red: #d1000b;
+    --red-deep: #8f0007;
+    --night: #0a0c10;
+    --steel: #9aa3b2;
+    --paper: #f4f2ee;
+    --hair: rgba(244, 242, 238, .22);
+
+    --pad: 64px;
+    --h1: 188px;
+    --sub: 30px;
+    --mono: 17px;
+    --stat: 66px;
+    --cta: 30px;
+    --logo-h: 44px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: var(--w); height: var(--h); overflow: hidden; background: var(--night); }
+  body { font-family: "Archivo", sans-serif; color: var(--paper); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+  .ad { position: relative; width: var(--w); height: var(--h); overflow: hidden; }
+
+  /* ---------- Photography ---------- */
+  .photo {
+    position: absolute; left: 0; right: 0; top: 0; height: var(--photo-h);
+    background-size: cover; background-repeat: no-repeat;
+    filter: grayscale(.4) contrast(1.1) brightness(.92);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  }
+  .c-static   .photo { background-image: url("photos/static-post.png"); }
+  .c-tactical .photo { background-image: url("photos/tactical-response.jpg"); }
+  .c-combined .photo { background-image: url("photos/team.jpg"); }
+
+  /* Grade: darken behind logo row + red light-leak top-right */
+  .grade { position: absolute; inset: 0; pointer-events: none; }
+  .grade::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,16,.75) 0%, rgba(10,12,16,0) 16%); }
+  .grade::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 50% at 100% 0%, rgba(209,0,11,.32) 0%, rgba(209,0,11,0) 60%); mix-blend-mode: screen; }
+
+  /* Editorial frame with corner ticks */
+  .frame { position: absolute; inset: 28px; border: 1px solid var(--hair); pointer-events: none; z-index: 4; }
+  .frame i { position: absolute; width: 18px; height: 18px; border-color: var(--paper); border-style: solid; }
+  .frame i:nth-child(1) { top: -1px; left: -1px; border-width: 3px 0 0 3px; }
+  .frame i:nth-child(2) { top: -1px; right: -1px; border-width: 3px 3px 0 0; }
+  .frame i:nth-child(3) { bottom: -1px; left: -1px; border-width: 0 0 3px 3px; }
+  .frame i:nth-child(4) { bottom: -1px; right: -1px; border-width: 0 3px 3px 0; }
+
+  /* ---------- Content ---------- */
+  .content { position: absolute; inset: 0; z-index: 5; padding: var(--pad-top, var(--pad)) var(--pad) var(--pad-bottom, var(--pad)); display: flex; flex-direction: column; }
+  .content > * { flex: none; }
+  .content > .grow { flex: 1; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .logo { height: var(--logo-h); filter: brightness(0) invert(1); display: block; }
+  .urgent {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--red); color: #fff; padding: 12px 18px 11px;
+    font: 600 var(--mono)/1 "IBM Plex Mono", monospace; letter-spacing: .16em; text-transform: uppercase;
+    box-shadow: 0 0 0 6px rgba(209,0,11,.25);
+  }
+  .urgent::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.3); }
+
+  .eyebrow {
+    align-self: flex-start; display: flex; align-items: center; gap: 14px;
+    background: rgba(10,12,16,.88); padding: 11px 16px 10px 0; box-shadow: -200px 0 0 rgba(10,12,16,.88);
+    font: 500 var(--mono)/1 "IBM Plex Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--steel);
+  }
+  .eyebrow::before { content: ""; width: 44px; height: 3px; background: var(--red); }
+  .eyebrow b { color: var(--paper); font-weight: 600; }
+
+  h1 {
+    margin-top: calc(var(--h1) * .1);
+    font-family: "Archivo", sans-serif; font-stretch: 62%; font-weight: 850;
+    font-size: var(--h1); line-height: .84; letter-spacing: -.012em; text-transform: uppercase;
+    text-shadow: 0 2px 40px rgba(10,12,16,.55);
+  }
+  h1 .r { color: var(--red); }
+
+  .sub { margin-top: calc(var(--sub) * .8); font-size: var(--sub); font-weight: 500; line-height: 1.25; color: var(--paper); max-width: 30em; }
+  .sub em { font-style: normal; color: var(--steel); }
+
+  .stats { margin-top: calc(var(--sub) * 1.3); display: grid; grid-template-columns: 1.05fr 1fr 1fr; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .stat { padding: calc(var(--stat) * .3) 0 calc(var(--stat) * .28) 22px; border-left: 1px solid var(--hair); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat .v { font-stretch: 62%; font-weight: 800; font-size: var(--stat); line-height: .9; letter-spacing: -.01em; text-transform: uppercase; }
+  .stat .v sup { color: var(--red); font-size: .6em; vertical-align: .5em; margin-left: 2px; }
+  .stat .k { margin-top: 10px; font: 500 calc(var(--mono) * .88)/1.3 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); }
+
+  .reqs { margin-top: calc(var(--sub) * .8); font: 500 calc(var(--mono) * .92)/1.65 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--paper); }
+  .reqs span { white-space: nowrap; }
+  .reqs span + span::before { content: "/"; color: var(--red); margin: 0 .7em; font-weight: 600; }
+
+  .cta { margin-top: calc(var(--sub) * 1.1); display: grid; grid-template-columns: auto 1fr; align-items: stretch; }
+  .cta .go {
+    background: var(--red); color: #fff; display: flex; align-items: center; gap: 18px;
+    padding: 0 34px; font-stretch: 75%; font-weight: 800; font-size: var(--cta); letter-spacing: .02em; text-transform: uppercase;
+  }
+  .cta .go svg { width: calc(var(--cta) * 1.1); height: calc(var(--cta) * 1.1); }
+  .cta .to { background: var(--paper); color: var(--night); padding: calc(var(--cta) * .55) 28px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .cta .to .e { font-weight: 700; font-stretch: 90%; font-size: calc(var(--cta) * .95); letter-spacing: -.005em; }
+  .cta .to .u { font: 500 calc(var(--mono) * .95)/1 "IBM Plex Mono", monospace; letter-spacing: .04em; color: var(--red-deep); }
+
+  .perks { margin-top: 18px; display: flex; justify-content: space-between; font: 400 calc(var(--mono) * .82)/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+
+  /* ---------- Sizes ---------- */
+  .s-1080x1350 { --w: 1080px; --h: 1350px; --pad: 72px; --h1: 178px; --sub: 28px; --photo-h: 820px; }
+  .s-1080x1080 { --w: 1080px; --h: 1080px; --pad: 60px; --h1: 124px; --sub: 24px; --mono: 15px; --stat: 50px; --cta: 25px; --logo-h: 38px; --photo-h: 620px; }
+  .s-1080x1080 .sub { max-width: none; }
+  .s-1080x1080 .perks { display: none; }
+  .s-1080x1920 { --w: 1080px; --h: 1920px; --pad: 76px; --pad-top: 250px; --pad-bottom: 270px; --h1: 212px; --sub: 33px; --mono: 19px; --stat: 74px; --cta: 34px; --logo-h: 50px; --photo-h: 1180px; }
+
+  /* Per-creative photo framing */
+  .c-static .photo { background-position: 0% 30%; }
+  .s-1080x1080.c-static .photo { background-position: 0% 18%; }
+  .s-1080x1920.c-static .photo { background-position: 8% 0%; }
+  .c-tactical .photo { background-position: 50% 16%; }
+  .s-1080x1080.c-tactical .photo { background-position: 50% 21%; }
+  .s-1080x1920.c-tactical .photo { background-position: 50% 22%; }
+  .c-combined .photo { background-position: 50% 34%; }
+  .s-1080x1080.c-combined .photo { background-position: 50% 35%; }
+  .s-1080x1920.c-combined .photo { background-position: 50% 38%; }
+</style>
+</head>
+<body>
+<div class="ad" id="ad">
+  <div class="photo"></div>
+  <div class="grade"></div>
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+  <div class="content" id="content"></div>
+</div>
+
+<script>
+  // Edit contact details here — used on every creative.
+  const CONTACT = {
+    email: "careers@guardiumsecurity.com",
+    url: "guardiumsecurity.com/careers",
+  };
+
+  const CREATIVES = {
+    combined: {
+            eyebrow: "<b>Now hiring</b> — Static &amp; Tactical Guards",
+      title: 'Be the<br>guardian<span class="r">.</span>',
+      sub: "Experienced security guards for posts across Edmonton <em>&amp; surrounding areas.</em>",
+      reqs: ["AB Security Licence", "Class 5 + own vehicle", "First Aid C / CPR"],
+    },
+    static: {
+            eyebrow: "<b>Position 01</b> — Static Security Guard",
+      title: 'Hold<br>the line<span class="r">.</span>',
+      sub: "Own your post. Patrols, access control and incident reporting <em>across Edmonton sites.</em>",
+      reqs: ["AB Security Licence", "Class 5 + own vehicle", "Bondable"],
+    },
+    tactical: {
+            eyebrow: "<b>Position 02</b> — Tactical Security Guard",
+      title: 'First<br>on scene<span class="r">.</span>',
+      sub: "Alarm response, de-escalation and working alongside police &amp; EMS <em>when it counts.</em>",
+      reqs: ["AB Security Licence", "First Aid C / CPR", "CTSS · PPCT · NVCI an asset"],
+    },
+  };
+
+  const q = new URLSearchParams(location.search);
+  const key = q.get("creative") || "static";
+  const size = q.get("size") || "1080x1350";
+  const c = CREATIVES[key];
+  // Square format sets the headline on one line.
+  if (size === "1080x1080") c.title = c.title.replace("<br>", " ");
+  document.documentElement.classList.add("s-" + size, "c-" + key);
+
+  const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
+
+  document.getElementById("content").innerHTML = `
+    <div class="top">
+      <img class="logo" src="../../public/images/partners/security_logo.png" alt="Guardium Security Services">
+      <div class="urgent">Urgently hiring</div>
+    </div>
+    <div class="grow"></div>
+    <div class="eyebrow">${c.eyebrow}</div>
+    <h1>${c.title}</h1>
+    <p class="sub">${c.sub}</p>
+    <div class="stats">
+      <div class="stat"><div class="v">3<sup>+</sup> yrs</div><div class="k">Security / law<br>enforcement exp.</div></div>
+      <div class="stat"><div class="v">Full-time</div><div class="k">Nights &amp;<br>weekends</div></div>
+      <div class="stat"><div class="v">Now</div><div class="k">Immediate<br>start</div></div>
+    </div>
+    <div class="reqs">${c.reqs.map(r => `<span>${r}</span>`).join("")}</div>
+    <div class="cta">
+      <div class="go">Apply now ${arrow}</div>
+      <div class="to"><span class="e">${CONTACT.email}</span><span class="u">${CONTACT.url}</span></div>
+    </div>
+    <div class="perks"><span>Competitive pay</span><span>Uniform + gear supplied</span><span>Ongoing training</span></div>
+  `;
+</script>
+</body>
+</html>
