@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { BODY, Container, Eyebrow, H2, Lede, Mark, PrimaryCta, TextLink } from "@/components/home/ui";
+import { artwork } from "@/lib/artwork";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -9,8 +10,8 @@ export function ClosingCall() {
     <section data-dark="true" aria-labelledby="closing-heading" className="group/s relative overflow-hidden bg-maroon text-white">
       <div className="relative aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
         <Image
-          src="/images/home/event-team.webp"
-          alt="Guardium Security team standing by a patrol vehicle"
+          src={artwork["mobile-patrols"].image}
+          alt=""
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="object-cover object-[40%_50%]"

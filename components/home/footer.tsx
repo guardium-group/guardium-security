@@ -1,152 +1,92 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { newsletterSchema, type NewsletterValues } from "@/lib/schemas";
-import { Container, LABEL } from "@/components/home/ui";
+import { Container } from "@/components/home/ui";
 import { socialIcons } from "@/components/home/social-icons";
+import { services } from "@/lib/catalog";
 import { site } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
-const company = [
-  { label: "Home", href: "#top" },
-  { label: "About us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "How it works", href: "#technology" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Blog", href: "#blog" },
-];
-
-const services = [
-  { label: "Static guards", href: "#services" },
-  { label: "Mobile patrols", href: "#services" },
-  { label: "Event security", href: "#services" },
-  { label: "CCTV & access control", href: "#technology" },
+const companyLinks = [
+  { label: "About us", href: "/#about" },
+  { label: "Industries", href: "/industries" },
+  { label: "Careers", href: "/careers" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Blog", href: "/#blog" },
   { label: "Google reviews", href: site.googleReviewsUrl },
-  { label: "Get a quote", href: "#quote" },
+  { label: "Privacy policy", href: site.url + "/privacy-policy/" },
 ];
 
-const LINK = "inline-flex min-h-11 items-center text-white/70 transition-colors hover:text-white";
+const LINK = "inline-flex min-h-9 items-center text-white/75 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const LABEL = "mb-3 font-mono text-xs uppercase tracking-[0.16em] text-white/65";
 
 export function Footer() {
-  const [subscribed, setSubscribed] = useState(false);
-  const form = useForm<NewsletterValues>({ resolver: zodResolver(newsletterSchema), defaultValues: { email: "" } });
-
-  function onSubscribe(values: NewsletterValues) {
-    // TODO: no backend yet. Wire to the mailing list before launch.
-    console.log("Newsletter signup:", values);
-    setSubscribed(true);
-  }
-
   return (
-    <footer data-dark="true" className="group/s bg-night text-white">
-      <Container className="grid gap-12 pt-20 pb-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_repeat(2,minmax(0,0.7fr))_minmax(0,1.2fr)] lg:gap-10">
-        <div>
-          <div className="inline-flex rounded-xl bg-white px-4 py-3">
-            <Image src="/images/partners/security_logo.png" alt={site.name} width={600} height={150} className="h-10 w-auto" />
+    <footer className="relative overflow-hidden bg-night text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-42 left-0 size-80 rounded-full bg-primary/20 blur-[100px]" />
+      <Container className="relative">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 pt-14 pb-10 sm:gap-x-8 lg:grid-cols-4 lg:pt-16">
+          <div className="col-span-2 lg:col-span-1">
+            <a href="/" className="inline-flex rounded-lg bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <Image src="/images/partners/security_logo.png" alt={site.name} width={600} height={150} className="h-8 w-auto" />
+            </a>
+            <p className="mt-4 max-w-[30ch] text-sm leading-relaxed text-white/75">
+              Security guards, mobile patrols, and protective services based in Edmonton.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Guardium Security on social media">
+              {site.social.map(({ label, href }) => {
+                const Icon = socialIcons[label];
+                return (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noreferrer" aria-label={label + " (opens in a new tab)"} className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-white/80 transition-colors hover:bg-white hover:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <p className="mt-6 max-w-[38ch] leading-relaxed text-white/70">
-            From static security guards to mobile patrols, we do it all, with more than 25 years of combined experience
-            protecting communities across five provinces.
-          </p>
-          <ul className="mt-6 flex items-center gap-2" aria-label="Guardium Security on social media">
-            {site.social.map((s) => {
-              const Icon = socialIcons[s.label];
-              return (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener"
-                    aria-label={`${s.label} (opens in a new tab)`}
-                    className="flex h-11 w-11 items-center justify-center rounded-full text-white/70 ring-1 ring-white/15 transition-colors hover:bg-white hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-on-dark"
-                  >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-6 flex items-center gap-3">
-            <span className="text-xs uppercase tracking-[0.16em] text-white/50">Part of</span>
-            <div className="rounded-lg bg-white px-3 py-2">
-              <Image src="/images/ggc_logo.png" alt="Guardium Group of Companies" width={600} height={150} className="h-6 w-auto" />
+
+          <nav aria-labelledby="footer-services" className="text-sm">
+            <p id="footer-services" className={LABEL}>Services</p>
+            <ul>
+              <li><a href="/services" className={LINK}>All services</a></li>
+              {services.map(({ slug, name }) => (
+                <li key={slug}><a href={`/services/${slug}`} className={LINK}>{name}</a></li>
+              ))}
+              <li><a href="/#technology" className={LINK}>How it works</a></li>
+              <li><a href="/#quote" className={LINK}>Get a quote</a></li>
+            </ul>
+          </nav>
+
+          <div className="text-sm">
+            <p className={LABEL}>Service areas</p>
+            <ul className="grid gap-x-3 gap-y-3 leading-snug text-white/75 sm:grid-cols-2">
+              {site.serviceArea.map((area) => <li key={area}>{area}</li>)}
+            </ul>
+          </div>
+
+          <div className="col-span-2 grid grid-cols-2 gap-x-4 gap-y-6 text-sm lg:col-span-1 lg:block">
+            <nav aria-labelledby="footer-company">
+              <p id="footer-company" className={LABEL}>Company</p>
+              <ul>
+                {companyLinks.map(({ label, href }) => <li key={href}><a href={href} className={LINK}>{label}</a></li>)}
+              </ul>
+            </nav>
+            <div className="min-w-0 lg:mt-6">
+              <p className={LABEL}>Contact</p>
+              <address className="leading-relaxed text-white/75 not-italic">
+                <p>{site.address.line1}</p>
+                <p>{site.address.line2}</p>
+                <a href={site.phone.href} className={LINK}>{site.phone.display}</a>
+                <a href={"mailto:" + site.email} className={LINK + " wrap-anywhere"}>{site.email}</a>
+              </address>
             </div>
           </div>
         </div>
 
-        <nav aria-labelledby="footer-company">
-          <p id="footer-company" className={LABEL}>Company</p>
-          <ul className="mt-4">
-            {company.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} className={LINK}>{l.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-labelledby="footer-services">
-          <p id="footer-services" className={LABEL}>Services</p>
-          <ul className="mt-4">
-            {services.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} className={LINK}>{l.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <p className={LABEL}>Stay updated</p>
-          {subscribed ? (
-            <p className="mt-4 text-green-400" role="status">You&apos;re subscribed. Thank you!</p>
-          ) : (
-            <form onSubmit={form.handleSubmit(onSubscribe)} className="mt-4 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row" noValidate>
-              <label htmlFor="footer-email" className="sr-only">Email address</label>
-              <input
-                id="footer-email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@company.com"
-                aria-invalid={!!form.formState.errors.email}
-                aria-describedby={form.formState.errors.email ? "footer-email-error" : undefined}
-                className="min-h-12 min-w-0 flex-1 rounded-full bg-white/[0.06] px-5 text-white ring-1 ring-white/15 placeholder:text-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-on-dark"
-                {...form.register("email")}
-              />
-              <button
-                type="submit"
-                className="min-h-12 rounded-full bg-primary px-6 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
-              >
-                Subscribe
-              </button>
-            </form>
-          )}
-          {form.formState.errors.email && (
-            <p id="footer-email-error" className="mt-2 text-sm text-red-on-dark" role="alert">
-              {form.formState.errors.email.message}
-            </p>
-          )}
-          <address className="mt-8 space-y-1 not-italic text-white/70">
-            <p>{site.address.line1}</p>
-            <p>{site.address.line2}</p>
-            <a href={site.phone.href} className={cn(LINK, "font-semibold text-white")}>{site.phone.full}</a>
-          </address>
+        <div className="flex flex-col gap-2 border-t border-white/10 pt-5 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] text-xs text-white/65 md:flex-row md:items-center md:justify-between md:pb-5">
+          <p>© {new Date().getFullYear()} {site.legalName} All rights reserved.</p>
+          <p>A <a href="https://guardiumgroup.com/" className="text-white/80 hover:text-white hover:underline">Guardium Group</a> company</p>
         </div>
       </Container>
-
-      <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-2 py-6 pb-28 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between md:pb-6">
-          <p>© {new Date().getFullYear()} {site.legalName} All rights reserved.</p>
-          <nav aria-label="Legal" className="flex gap-6">
-            {/* Placeholder until the policy pages exist */}
-            <a href="#" className="inline-flex min-h-11 items-center hover:text-white">Privacy policy</a>
-            <a href="#" className="inline-flex min-h-11 items-center hover:text-white">Terms of service</a>
-          </nav>
-        </Container>
-      </div>
     </footer>
   );
 }

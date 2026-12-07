@@ -20,9 +20,4 @@ export const quoteFormSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
-export const newsletterSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
-});
-
 export type QuoteFormValues = z.infer<typeof quoteFormSchema>;
-export type NewsletterValues = z.infer<typeof newsletterSchema>;

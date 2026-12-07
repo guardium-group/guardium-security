@@ -5,14 +5,15 @@ import Image from "next/image";
 import { ArrowLeft, CalendarCheck, Phone, Siren } from "lucide-react";
 import { QUOTES, useQuote, type QuoteKind } from "@/components/home/quote-context";
 import { BODY, DISPLAY, FLOAT_CARD, H3 } from "@/components/home/ui";
+import { artwork } from "@/lib/artwork";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const TILES: { kind: QuoteKind; image: string; alt: string }[] = [
-  { kind: "construction", image: "/images/home/patrol-suv.webp", alt: "Guardium patrol vehicle on a snowy site" },
-  { kind: "residential", image: "/images/home/static-guards.webp", alt: "Guardium officers standing guard" },
-  { kind: "event", image: "/images/home/event-staff.webp", alt: "Event staff with a radio at an outdoor event" },
-  { kind: "commercial", image: "/images/home/fire-watch.webp", alt: "Guardium officers checking a commercial door" },
+const TILES: { kind: QuoteKind; image: string }[] = [
+  { kind: "construction", image: artwork.construction.image },
+  { kind: "residential", image: artwork["property-management-residential"].image },
+  { kind: "event", image: artwork["event-security"].image },
+  { kind: "commercial", image: artwork["retail-shopping-centres"].image },
 ];
 
 const STEP = "text-xs font-semibold uppercase tracking-[0.16em] text-primary";
@@ -60,10 +61,10 @@ export function QuotePicker() {
                   <span className="relative block aspect-[4/3] overflow-hidden rounded-xl ring-1 ring-gray-200 group-focus-visible:ring-4 group-focus-visible:ring-primary/40">
                     <Image
                       src={t.image}
-                      alt={t.alt}
+                      alt=""
                       fill
                       sizes="(min-width: 1024px) 240px, 45vw"
-                      className={cn("object-cover transition-transform duration-500 motion-safe:group-hover:scale-105", t.kind === "event" && "object-top")}
+                      className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                     />
                   </span>
                   <span className="mt-3 block text-sm font-semibold text-night group-hover:text-primary sm:text-base">

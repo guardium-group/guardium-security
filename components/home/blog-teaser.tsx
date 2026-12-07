@@ -1,82 +1,96 @@
 import Image from "next/image";
-import { BODY, CONTENT_GAP, H3, LABEL, Mark, MUTED, Section, SectionIntro, TextLink } from "@/components/home/ui";
+import { CalendarDays } from "lucide-react";
+import { H2, H3, LABEL, Section, TextLink } from "@/components/home/ui";
+import { artwork } from "@/lib/artwork";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-// Post pages don't exist yet, so every link points back at #blog.
-const posts = [
+const [featured, ...secondary] = [
   {
     category: "Industry insights",
     date: "2024-08-08",
     dateLabel: "August 8, 2024",
     title: "Hybrid Security: Your Personal Guide to Security Services",
-    excerpt: "Understanding when to combine static guards, mobile patrols, and technology for complete coverage.",
-    href: "#blog",
+    excerpt: "When to combine static guards, mobile patrols, and technology for complete coverage.",
+    path: "/hybrid-security-your-personal-guide-to-security-services/",
+    image: artwork["blog-hybrid-security"].image,
   },
   {
     category: "Cargo & logistics",
     date: "2024-07-08",
     dateLabel: "July 8, 2024",
     title: "Cargo Theft in Logistics and Transportation: Outsmarting the Sticky Fingers",
-    excerpt: "How professional mobile patrols and covert surveillance reduce cargo theft incidents at high-risk sites.",
-    href: "#blog",
+    excerpt: "How to reduce cargo theft risks in logistics and transportation.",
+    path: "/cargo-theft-in-logistics-and-transportation/",
+    image: artwork["blog-cargo-theft"].image,
   },
   {
     category: "Retail security",
     date: "2024-05-09",
     dateLabel: "May 9, 2024",
     title: "Retail Security Matters More Than You Think",
-    excerpt: "Loss prevention strategies that protect your bottom line without compromising the customer experience.",
-    href: "#blog",
+    excerpt: "Loss prevention strategies that protect your business and support a welcoming customer experience.",
+    path: "/retail-security-matters-more-than-you-think/",
+    image: artwork["blog-retail-security"].image,
   },
 ];
 
-export function BlogTeaser() {
-  const [feature, ...rest] = posts;
-  return (
-    <Section tone="muted" id="blog" labelledBy="blog-heading">
-      <SectionIntro
-        id="blog-heading"
-        eyebrow="Newsroom"
-        title={<>Notes from<br />the <Mark>field.</Mark></>}
-        lede="Practical security advice for property managers, site supervisors and business owners."
-      />
-      <div className={cn(CONTENT_GAP, "grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16")}>
-        <article className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-gray-200">
-          <div className="relative aspect-[16/9] overflow-hidden">
-            <Image
-              src="/images/home/brand-collage.webp"
-              alt="Collage of Guardium Security officers, patches and patrol vehicles"
-              fill
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
-            />
-          </div>
-          <div className="flex flex-1 flex-col p-8">
-            <p className={LABEL}>
-              {feature.category} · <time dateTime={feature.date}>{feature.dateLabel}</time>
-            </p>
-            <h3 className={cn(H3, "mt-3")}>{feature.title}</h3>
-            <p className={cn(BODY, "mt-3", MUTED)}>{feature.excerpt}</p>
-            <TextLink href={feature.href} className="mt-6 self-start text-primary">
-              Read the guide
-            </TextLink>
-          </div>
-        </article>
+const CARD = "group bg-paper rounded-2xl ring-1 ring-gray-200 transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-        <ul className="border-b border-gray-300">
-          {rest.map((p) => (
-            <li key={p.title} className="border-t border-gray-300 py-8">
-              <p className={LABEL}>
-                {p.category} · <time dateTime={p.date}>{p.dateLabel}</time>
+export function BlogTeaser() {
+  return (
+    <Section id="blog" labelledBy="blog-heading" className="border-t border-gray-100">
+      <div className="mb-10 flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className={LABEL}>Guides &amp; articles</p>
+          <h2 id="blog-heading" className={cn(H2, "mt-3")}>Practical security advice</h2>
+        </div>
+        <TextLink href={site.url + "/blogs/"} className="shrink-0 text-primary">View all articles</TextLink>
+      </div>
+      <div className="grid gap-4 lg:grid-cols-12">
+        <article className="lg:col-span-7">
+          <a href={site.url + featured.path} className={cn(CARD, "block overflow-hidden")}>
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <Image
+                src={featured.image}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 56vw, 100vw"
+                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
+              />
+              <span className={cn(LABEL, "absolute top-4 left-4 rounded-full bg-white px-3 py-1.5")}>
+                {featured.category}
+              </span>
+            </div>
+            <div className="p-5 sm:p-8">
+              <p className="flex items-center gap-2 font-mono text-xs text-gray-600">
+                <CalendarDays className="size-3.5" aria-hidden="true" />
+                <time dateTime={featured.date}>{featured.dateLabel}</time>
               </p>
-              <h3 className={cn(H3, "mt-3")}>{p.title}</h3>
-              <p className={cn(BODY, "mt-3", MUTED)}>{p.excerpt}</p>
-              <TextLink href={p.href} className="mt-5 text-primary">
-                Read more
-              </TextLink>
-            </li>
+              <h3 className={cn(H3, "mt-3 text-balance group-hover:text-primary")}>{featured.title}</h3>
+              <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-gray-600">{featured.excerpt}</p>
+            </div>
+          </a>
+        </article>
+        <div className="grid content-start gap-4 lg:col-span-5">
+          {secondary.map((post) => (
+            <article key={post.path}>
+              <a href={site.url + post.path} className={cn(CARD, "flex items-start gap-3 p-3 sm:items-center sm:gap-4 sm:p-4")}>
+                <div className="relative aspect-[4/3] w-[30%] max-w-36 shrink-0 overflow-hidden rounded-xl">
+                  <Image src={post.image} alt="" fill sizes="(min-width: 640px) 144px, 30vw" className="object-cover" />
+                </div>
+                <div className="min-w-0">
+                  <p className="flex flex-wrap gap-x-2 gap-y-1 font-mono text-[11px] text-gray-600">
+                    <span className="text-primary">{post.category}</span>
+                    <time dateTime={post.date}>{post.dateLabel}</time>
+                  </p>
+                  <h3 className="mt-2 text-sm leading-snug font-semibold group-hover:text-primary">{post.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-gray-600">{post.excerpt}</p>
+                </div>
+              </a>
+            </article>
           ))}
-        </ul>
+        </div>
       </div>
     </Section>
   );

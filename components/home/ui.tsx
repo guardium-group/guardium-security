@@ -14,9 +14,9 @@ import { cn } from "@/lib/utils";
  */
 
 export const DISPLAY = "font-display";
-export const H1 = `${DISPLAY} text-[clamp(2rem,calc(12.2vw_-_6px),3.5rem)] sm:text-[clamp(3.5rem,7vw,5.75rem)] leading-[0.95] tracking-[-0.045em] font-extrabold text-balance`;
-export const H2 = `${DISPLAY} text-[clamp(1.75rem,calc(11vw_-_5.5px),2.25rem)] sm:text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.02] tracking-[-0.04em] font-extrabold text-balance`;
-export const H3 = `${DISPLAY} text-2xl leading-tight tracking-[-0.02em] font-bold`;
+export const H1 = `${DISPLAY} text-[clamp(1.75rem,5vw,4rem)] leading-[1.04] tracking-[-0.035em] font-semibold text-balance`;
+export const H2 = `${DISPLAY} text-[clamp(1.5rem,3.4vw,2.75rem)] leading-[1.12] tracking-[-0.03em] font-semibold text-balance`;
+export const H3 = `${DISPLAY} text-2xl leading-tight tracking-[-0.02em] font-semibold`;
 export const STAT = `${DISPLAY} text-[clamp(4rem,8vw,6.5rem)] leading-[0.9] tracking-[-0.05em] font-extrabold`;
 /** Outlined display numeral (01, 02...) used by the services index and the steps. */
 export const NUMERAL = `${DISPLAY} text-[clamp(4rem,8vw,6.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-transparent [-webkit-text-stroke-width:1.5px]`;
@@ -113,6 +113,7 @@ export function PrimaryCta({
   size = "lg",
   compactOnXs = false,
   className,
+  onClick,
 }: {
   href: string;
   children: ReactNode;
@@ -121,11 +122,13 @@ export function PrimaryCta({
   /** Drop the round badge below 360px, where the top bar can't fit logo + full pill. */
   compactOnXs?: boolean;
   className?: string;
+  onClick?: () => void;
 }) {
   const Icon = icon === "phone" ? Phone : ArrowRight;
   return (
     <a
       href={href}
+      onClick={onClick}
       className={cn(
         "group/cta inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-primary font-semibold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40",
         size === "lg" ? "gap-4 py-2 pl-7 pr-2 text-base" : "gap-3 py-1.5 pl-5 pr-1.5 text-sm",

@@ -1,90 +1,46 @@
-"use client";
-
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Star } from "lucide-react";
-import { CONTENT_GAP, Mark, QUOTE, Section, SectionIntro, TextLink } from "@/components/home/ui";
-import { reviews } from "@/lib/reviews";
+import { Star } from "lucide-react";
+import { H2, LABEL, Section, TextLink } from "@/components/home/ui";
+import { reviews, type Review } from "@/lib/reviews";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-const ROUND_BTN =
-  "flex h-12 w-12 items-center justify-center rounded-full ring-1 ring-gray-300 transition-colors hover:bg-night hover:text-white hover:ring-night focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40";
-
-function Stars({ rating }: { rating: number }) {
+function ReviewCard({ review }: { review: Review }) {
   return (
-    <div className="flex gap-1 text-primary" aria-label={`${rating} out of 5 stars on Google`} role="img">
-      {Array.from({ length: rating }, (_, s) => (
-        <Star key={s} className="h-5 w-5 fill-current" aria-hidden="true" />
-      ))}
-    </div>
+    <li className="flex w-[min(100%,22rem)] shrink-0 snap-start flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-0.5 text-amber-600" role="img" aria-label={`${review.rating} out of 5 stars`}>
+          {Array.from({ length: 5 }, (_, index) => (
+            <Star key={index} className={cn("size-4", index < review.rating && "fill-current")} aria-hidden="true" />
+          ))}
+        </span>
+        <span className="text-xs font-medium text-gray-600">Google review</span>
+      </div>
+      <blockquote className="grow text-sm leading-relaxed text-gray-700">{review.text}</blockquote>
+      <div>
+        <p className="text-sm font-semibold">{review.name}</p>
+        {review.role && <p className="text-xs text-gray-600">{review.role}</p>}
+      </div>
+    </li>
   );
 }
 
 export function Reviews() {
-  const [i, setI] = useState(0);
-  const go = (d: 1 | -1) => setI((x) => (x + d + reviews.length) % reviews.length);
-  const googleLink = (
-    <TextLink href={site.googleReviewsUrl} className="text-primary">
-      Read our reviews on Google
-    </TextLink>
-  );
-
   return (
-    <Section tone="light" labelledBy="reviews-heading">
-      <SectionIntro
-        id="reviews-heading"
-        eyebrow={reviews.length ? "Google reviews" : "Client reviews"}
-        title={<>Trusted where<br />it <Mark>counts.</Mark></>}
-        lede={
-          reviews.length
-            ? "What site superintendents, event directors and property managers say about working with us."
-            : "Read what our clients say about working with us on our Google Business Profile."
-        }
-      />
-
-      {reviews.length === 0 ? (
-        <div className={cn(CONTENT_GAP, "border-y border-gray-200 py-12")}>{googleLink}</div>
-      ) : (
-        <div className={cn(CONTENT_GAP, "border-y border-gray-200 py-12 lg:py-16")}>
-          {/* Every review is in the HTML (inactive ones hidden) so crawlers read them all, not just the first. */}
-          <div className="min-h-[22rem] sm:min-h-[14rem] lg:min-h-[12rem]" aria-live="polite">
-            {reviews.map((r, idx) => (
-              <figure key={r.name + idx} hidden={idx !== i} className="home-fade">
-                <Stars rating={r.rating} />
-                <blockquote className={cn(QUOTE, "mt-8 max-w-5xl text-night")}>&ldquo;{r.text}&rdquo;</blockquote>
-                <figcaption className="mt-8 flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary" aria-hidden="true">
-                    {r.name[0]}
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-night">{r.name}</span>
-                    <span className="block text-sm text-gray-600">{r.role ?? "Google review"}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-            {googleLink}
-            {reviews.length > 1 && (
-              <div className="flex items-center gap-6">
-                <span className="font-mono text-sm tabular-nums text-gray-500">
-                  {pad(i + 1)} / {pad(reviews.length)}
-                </span>
-                <div className="flex gap-3">
-                  <button type="button" onClick={() => go(-1)} aria-label="Previous review" className={ROUND_BTN}>
-                    <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={() => go(1)} aria-label="Next review" className={ROUND_BTN}>
-                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+    <Section tone="muted" id="reviews" labelledBy="reviews-heading" className="border-t border-gray-100">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className={LABEL}>Google reviews</p>
+        <h2 id="reviews-heading" className={cn(H2, "mt-3")}>What clients say about Guardium</h2>
+      </div>
+      {reviews.length > 0 && (
+        <div role="region" aria-label="Scrollable Google reviews" tabIndex={0} className="mt-8 snap-x overflow-x-auto rounded-md p-1 pb-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <ul className="flex gap-4">
+            {reviews.map((review, index) => <ReviewCard key={`${review.name}-${index}`} review={review} />)}
+          </ul>
         </div>
       )}
+      <div className="mt-8 text-center">
+        <TextLink href={site.googleReviewsUrl} className="text-primary">Read our reviews on Google</TextLink>
+      </div>
     </Section>
   );
 }

@@ -1,7 +1,28 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { Container, Eyebrow, H1, LiveDot, Mark, PrimaryCta, TextLink } from "@/components/home/ui";
+import { heroArtwork } from "@/lib/artwork";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+const heroImage = {
+  alt: "",
+  sizes: "100vw",
+  loading: "eager",
+  fetchPriority: "high",
+  className: "absolute inset-0 h-full w-full object-cover object-[center_32%] sm:object-[center_45%]",
+} as const;
+const { props: desktop } = getImageProps({
+  ...heroImage,
+  src: heroArtwork.desktop,
+  width: 1536,
+  height: 1024,
+});
+const { props: mobile } = getImageProps({
+  ...heroImage,
+  src: heroArtwork.mobile,
+  width: 666,
+  height: 1024,
+});
 
 export function Hero() {
   return (
@@ -12,14 +33,12 @@ export function Hero() {
       className="group/s relative flex min-h-[640px] flex-col overflow-hidden bg-night text-white lg:min-h-[760px]"
     >
       <div className="absolute inset-0 home-kenburns">
-        <Image
-          src="/images/home/hero-team.webp"
-          alt="Guardium Security officers standing in front of a marked patrol vehicle"
-          fill
-          sizes="100vw"
-          preload
-          className="object-cover object-[65%_35%]"
-        />
+        <picture>
+          <source media="(max-width: 639px)" srcSet={mobile.srcSet} sizes={mobile.sizes} />
+          {/* getImageProps supplies Next.js optimized sources for both crops. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img {...desktop} />
+        </picture>
       </div>
       <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/25" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/70 to-transparent" aria-hidden="true" />

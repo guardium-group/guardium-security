@@ -2,9 +2,10 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 import { QuoteLink, type QuoteKind } from "@/components/home/quote-context";
 import { BODY, CONTENT_GAP, H3, LABEL, Mark, MUTED, Section, SectionIntro } from "@/components/home/ui";
+import { artwork } from "@/lib/artwork";
 import { cn } from "@/lib/utils";
 
-const audiences: { kind: QuoteKind; label: string; title: string; points: string[]; image: string; alt: string; cta: string; position?: string }[] = [
+const audiences: { kind: QuoteKind; label: string; title: string; points: string[]; image: string; alt: string; cta: string }[] = [
   {
     kind: "commercial",
     label: "Businesses & property managers",
@@ -15,8 +16,7 @@ const audiences: { kind: QuoteKind; label: string; title: string; points: string
       "Daily check-in reports for your board or owner",
       "Camera towers and access control where guards can't be",
     ],
-    image: "/images/home/mobile-patrol.webp",
-    alt: "Guardium Security patrol fleet parked in a row",
+    ...artwork["property-management-residential"],
     cta: "Quote your site",
   },
   {
@@ -29,9 +29,7 @@ const audiences: { kind: QuoteKind; label: string; title: string; points: string
       "Venue safety for any scale of event",
       "One team from load-in to last guest out",
     ],
-    image: "/images/home/event-staff.webp",
-    alt: "Event staff member with a radio at an outdoor event",
-    position: "object-top",
+    ...artwork["event-security"],
     cta: "Quote your event",
   },
 ];
@@ -54,7 +52,7 @@ export function AudienceSplit() {
                 alt={a.alt}
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className={cn("object-cover transition-transform duration-700 motion-safe:group-hover:scale-105", a.position)}
+                className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
               />
             </div>
             <div className="flex flex-1 flex-col p-8">

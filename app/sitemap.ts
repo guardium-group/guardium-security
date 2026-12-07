@@ -1,7 +1,17 @@
 import type { MetadataRoute } from "next";
+import { industries, services } from "@/lib/catalog";
+import { openJobs } from "@/lib/jobs";
 import { site } from "@/lib/site";
 
-// Only the homepage exists today. Add service, location and blog URLs here as those pages ship.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: site.url, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
+  const paths = [
+    "/",
+    "/services",
+    ...services.map(({ slug }) => `/services/${slug}`),
+    "/industries",
+    ...industries.map(({ slug }) => `/industries/${slug}`),
+    "/careers",
+    ...openJobs.map(({ slug }) => `/careers/${slug}`),
+  ];
+  return paths.map((path) => ({ url: new URL(path, site.url).href }));
 }

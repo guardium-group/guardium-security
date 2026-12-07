@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Send } from "lucide-react";
+import { Mail } from "lucide-react";
 import { quoteFormSchema, type QuoteFormValues } from "@/lib/schemas";
 import { useQuote } from "@/components/home/quote-context";
-import { BODY, FLOAT_CARD, H3 } from "@/components/home/ui";
+import { FLOAT_CARD } from "@/components/home/ui";
+import { quoteEmailHref } from "@/lib/contact";
+import { site } from "@/lib/site";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -28,7 +30,7 @@ const LABEL_CLS = "text-sm font-semibold text-night";
 
 export function QuoteForm() {
   const { preset } = useQuote();
-  const [submitted, setSubmitted] = useState(false);
+  const [draftHref, setDraftHref] = useState<string | null>(null);
   const lastTemplate = useRef("");
 
   const form = useForm<QuoteFormValues>({
@@ -40,7 +42,7 @@ export function QuoteForm() {
   // an empty message or a previous template, so anything the visitor typed is kept.
   useEffect(() => {
     if (!preset) return;
-    setSubmitted(false);
+    setDraftHref(null);
     form.setValue("serviceType", preset.serviceType, { shouldDirty: true });
     const current = form.getValues("message").trim();
     if (current === "" || current === lastTemplate.current.trim()) {
@@ -50,21 +52,18 @@ export function QuoteForm() {
   }, [preset, form]);
 
   function onSubmit(values: QuoteFormValues) {
-    // TODO: no backend yet. Wire this to a server action or email service before launch.
-    console.log("Quote form submitted:", values);
-    setSubmitted(true);
-  }
+    const service = serviceOptions.find(({ value }) => value === values.serviceType)?.label ?? "General enquiry";
+    const lines = [
+      `Name: ${values.name}`,
+      `Email: ${values.email}`,
+      values.phone && `Phone: ${values.phone}`,
+      values.company && `Company: ${values.company}`,
+      `Service: ${service}`,
+    ].filter(Boolean);
 
-  if (submitted) {
-    return (
-      <div className={cn(FLOAT_CARD, "flex flex-col items-start p-8 sm:p-10")} role="status">
-        <CheckCircle2 className="h-12 w-12 text-success" aria-hidden="true" />
-        <h3 className={cn(H3, "mt-6")}>Quote request received</h3>
-        <p className={cn(BODY, "mt-3 max-w-[46ch] text-gray-600")}>
-          Thank you. A member of our team will be in touch within one business day.
-        </p>
-      </div>
-    );
+    const href = quoteEmailHref(service, `${lines.join("\n")}\n\n${values.message}`);
+    setDraftHref(href);
+    window.location.href = href;
   }
 
   return (
@@ -84,7 +83,7 @@ export function QuoteForm() {
                 <FormItem>
                   <FormLabel className={LABEL_CLS}>Full name <span aria-hidden="true" className="text-primary">*</span></FormLabel>
                   <FormControl>
-                    <Input autoComplete="name" placeholder="Jane Smith" className={FIELD} {...field} />
+                    <Input required autoComplete="name" placeholder="Jane Smith" className={FIELD} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -97,7 +96,7 @@ export function QuoteForm() {
                 <FormItem>
                   <FormLabel className={LABEL_CLS}>Email <span aria-hidden="true" className="text-primary">*</span></FormLabel>
                   <FormControl>
-                    <Input type="email" autoComplete="email" placeholder="jane@company.com" className={FIELD} {...field} />
+                    <Input required type="email" autoComplete="email" placeholder="jane@company.com" className={FIELD} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -137,7 +136,7 @@ export function QuoteForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className={LABEL_CLS}>Service <span aria-hidden="true" className="text-primary">*</span></FormLabel>
-                <Select onValueChange={field.onChange} value={field.value ?? ""}>
+                <Select required onValueChange={field.onChange} value={field.value ?? ""}>
                   <FormControl>
                     <SelectTrigger className={FIELD}>
                       <SelectValue placeholder="Select a service…" />
@@ -164,6 +163,7 @@ export function QuoteForm() {
                 <FormLabel className={LABEL_CLS}>Tell us about your site <span aria-hidden="true" className="text-primary">*</span></FormLabel>
                 <FormControl>
                   <Textarea
+                    required
                     rows={5}
                     placeholder="Location, site type, hours of coverage needed, anything that's been happening…"
                     className={cn(FIELD, "resize-y")}
@@ -180,10 +180,18 @@ export function QuoteForm() {
             disabled={form.formState.isSubmitting}
             className="group/cta inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary py-4 text-base font-semibold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 disabled:opacity-70"
           >
-            {form.formState.isSubmitting ? "Sending…" : "Send quote request"}
-            <Send className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5" aria-hidden="true" />
+            Open quote email
+            <Mail className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5" aria-hidden="true" />
           </button>
-          <p className="text-center text-sm text-gray-600">We respond within one business day. No spam, ever.</p>
+          <p className="text-center text-sm text-gray-600" role="status">
+            {draftHref
+              ? <>Send the draft from your email app to complete your request. <a className="text-primary underline" href={draftHref}>Open the draft again</a>.</>
+              : "Your email app opens a draft for you to review and send."}
+          </p>
+          <p className="break-words text-center text-sm text-gray-600">
+            You can also email <a className="text-primary underline" href={`mailto:${site.email}`}>{site.email}</a>
+            {" "}or call <a className="text-primary underline" href={site.phone.href}>{site.phone.display}</a>.
+          </p>
         </form>
       </Form>
     </div>

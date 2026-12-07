@@ -1,4 +1,5 @@
-import { services } from "@/components/home/services-index";
+import { services } from "@/lib/catalog";
+import { socialArtwork } from "@/lib/artwork";
 import { faqs } from "@/lib/faqs";
 import { site } from "@/lib/site";
 
@@ -23,7 +24,7 @@ export function homeJsonLd() {
         legalName: site.legalName,
         url: site.url,
         logo: `${site.url}/images/partners/security_logo.png`,
-        image: `${site.url}/images/og-image.jpg`,
+        image: new URL(socialArtwork.url, site.url).href,
         description:
           "Edmonton-based security company providing static guards, mobile vehicle patrols, event security, fire/flood/gas watches, private protection, and CCTV and access control.",
         telephone: site.phone.full,
@@ -56,7 +57,13 @@ export function homeJsonLd() {
           name: "Security services",
           itemListElement: services.map((s) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: s.name, description: s.detail, provider: { "@id": business } },
+            itemOffered: {
+              "@type": "Service",
+              name: s.name,
+              description: s.detail,
+              url: `${site.url}/services/${s.slug}`,
+              provider: { "@id": business },
+            },
           })),
         },
       },
